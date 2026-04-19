@@ -1,0 +1,40 @@
+from collections import deque
+
+# Queue implementation
+class Queue:
+    def __init__(self):
+        self.queue = deque()
+
+    # Enqueue element
+    def enqueue(self, item):
+        self.queue.append(item)
+        print(f"{item} added to queue.")
+
+    # Safe dequeue method
+    def safe_dequeue(self):
+        if len(self.queue) == 0:
+            print("Queue is empty, cannot dequeue.")
+            return None
+        else:
+            return self.queue.popleft()
+
+    # Display queue
+    def display(self):
+        print("Queue:", list(self.queue))
+
+
+# Example usage
+q = Queue()
+
+q.enqueue(1)
+q.enqueue(2)
+q.enqueue(3)
+
+q.display()
+
+print("Dequeued:", q.safe_dequeue())
+print("Dequeued:", q.safe_dequeue())
+print("Dequeued:", q.safe_dequeue())
+
+# Trying to dequeue from empty queue
+print("Dequeued:", q.safe_dequeue())
